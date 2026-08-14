@@ -1,0 +1,60 @@
+<!-- Đặt đoạn này ngay trước thẻ </body> -->
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    const form = document.getElementById('starForm');
+    const dashboard = document.getElementById('resultDashboard');
+
+    form.addEventListener('submit', function(e) {
+        e.preventDefault();
+        
+        // 1. Lấy dữ liệu từ các ô input
+        const d = document.getElementById('birthDay').value;
+        const m = document.getElementById('birthMonth').value;
+        const y = document.getElementById('birthYear').value;
+        const name = document.getElementById('fullName').value;
+
+        // Debug: Kiểm tra trong F12 (Console)
+        console.log("Dữ liệu nhận được:", name, d, m, y);
+
+        // 2. Logic xử lý dữ liệu
+        const sum = parseInt(d) + parseInt(m) + parseInt(y);
+        const starIndex = sum % 9;
+        
+        const stars = [
+            { pos: "Tây Bắc", name: "Vũ Khúc", nature: "Đại Cát" },
+            { pos: "Chính Bắc", name: "Tham Lang", nature: "Trung Cát" },
+            { pos: "Đông Bắc", name: "Cự Môn", nature: "Tiểu Hung" },
+            { pos: "Chính Tây", name: "Lộc Tồn", nature: "Đại Cát" },
+            { pos: "Trung Cung", name: "Tử Vi", nature: "Thượng Cát" },
+            { pos: "Chính Đông", name: "Văn Khúc", nature: "Cát Tinh" },
+            { pos: "Tây Nam", name: "Liêm Trinh", nature: "Hung Tinh" },
+            { pos: "Chính Nam", name: "Hữu Bật", nature: "Cát Tinh" },
+            { pos: "Đông Nam", name: "Phúc Đức", nature: "Đại Cát" }
+        ];
+
+        // 3. Hiển thị Dashboard
+        dashboard.style.display = 'block';
+        
+        // 4. Cập nhật nội dung (Đảm bảo ID khớp)
+        document.getElementById('resName').innerText = name.toUpperCase();
+        document.getElementById('resMainStar').innerText = stars[starIndex].name + " (Chiếu Mệnh)";
+        document.getElementById('resScore').innerText = (70 + (sum % 30)) + " / 100";
+
+        // 5. Render lại lưới sao
+        let gridHtml = "";
+        stars.forEach((s, i) => {
+            let actualIndex = (i + starIndex) % 9;
+            gridHtml += `
+                <div class="star-cell">
+                    <div class="star-pos">${stars[actualIndex].pos}</div>
+                    <div class="star-name">${stars[actualIndex].name}</div>
+                    <div class="star-nature">${stars[actualIndex].nature}</div>
+                </div>`;
+        });
+        document.getElementById('starGridContainer').innerHTML = gridHtml;
+
+        // Cuộn màn hình đến kết quả
+        dashboard.scrollIntoView({ behavior: 'smooth' });
+    });
+});
+</script>
